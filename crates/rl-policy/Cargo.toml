@@ -1,0 +1,20 @@
+[package]
+name = "rl-policy"
+description = "The frozen inference policy: weights in, action out. No autodiff."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+rl-core = { workspace = true }
+rl-nets = { workspace = true }
+rl-weights = { workspace = true }
+burn = { workspace = true }
+
+[dev-dependencies]
+rl-envs = { workspace = true }
+
+[lints]
+workspace = true

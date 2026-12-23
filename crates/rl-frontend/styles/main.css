@@ -1,0 +1,288 @@
+:root {
+  --void: #000000;
+  --panel: #0a0a0a;
+  --line: #262626;
+  --text: #e8e8e8;
+  --dim: #8a8a8a;
+  --red: #dc1414;
+  --gold: #ffd700;
+  --head: "Koulen", "Impact", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.deck {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.nav-title {
+  font-family: var(--head);
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.nav-title span {
+  color: var(--red);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  font-family: var(--head);
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--gold);
+}
+
+.nav-env {
+  margin-left: auto;
+  font-family: var(--head);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  padding: 0.1rem 0.6rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.frame {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  min-width: 0;
+}
+
+.frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.frame-title {
+  font-family: var(--head);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stat:last-child {
+  border-bottom: 0;
+}
+
+.stat-label {
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.light svg {
+  flex: none;
+}
+
+.tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  border: 1px solid var(--line);
+  padding: 0 0.35rem;
+  margin-left: 0.5rem;
+}
+
+.info-button {
+  font-family: var(--head);
+  letter-spacing: 0.12em;
+  background: var(--red);
+  color: #ffffff;
+  border: 0;
+  padding: 0.1rem 0.7rem;
+  cursor: pointer;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.dialog {
+  font-family: var(--head);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  max-width: 34rem;
+  background: var(--panel);
+  border: 1px solid var(--red);
+  padding: 1.25rem;
+}
+
+.console-log {
+  height: 22rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--void);
+}
+
+.line {
+  margin: 0 0 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line-who {
+  font-family: var(--head);
+  letter-spacing: 0.12em;
+  margin-right: 0.5rem;
+}
+
+.line-operator .line-who {
+  color: var(--gold);
+}
+
+.line-agent .line-who {
+  color: var(--red);
+}
+
+.line-fault {
+  color: var(--red);
+}
+
+.console-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.console-form input {
+  flex: 1;
+  min-width: 0;
+  background: var(--void);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+  font-family: var(--mono);
+}
+
+.console-form input:focus {
+  outline: 1px solid var(--gold);
+}
+
+.console-form button {
+  font-family: var(--head);
+  letter-spacing: 0.12em;
+  background: var(--void);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0 1rem;
+  cursor: pointer;
+}
+
+.console-form button:disabled {
+  color: var(--dim);
+  border-color: var(--line);
+  cursor: default;
+}
+
+.down {
+  font-family: var(--head);
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+
+.run-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.run-button {
+  font-family: var(--head);
+  letter-spacing: 0.1em;
+  background: var(--void);
+  color: var(--dim);
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+}
+
+.run-button.selected {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.curve {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.curve text {
+  font-family: var(--head);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  fill: var(--dim);
+}

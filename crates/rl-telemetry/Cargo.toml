@@ -1,0 +1,15 @@
+[package]
+name = "rl-telemetry"
+description = "Telemetry records going up and bounded, typed knobs coming down."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

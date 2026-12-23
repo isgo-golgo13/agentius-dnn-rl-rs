@@ -1,0 +1,18 @@
+[package]
+name = "rl-frontend"
+description = "Leptos CSR operator deck, built by trunk."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+rl-core = { workspace = true }
+leptos = { workspace = true }
+leptos_router = { workspace = true }
+gloo-net = { workspace = true }
+serde = { workspace = true }
+
+[lints]
+workspace = true

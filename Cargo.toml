@@ -1,0 +1,82 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# The frontend is a wasm crate built by trunk (`make ui` / `make build`),
+# so plain `cargo build` skips it.
+default-members = [
+    "crates/rl-core",
+    "crates/rl-spec",
+    "crates/rl-envs",
+    "crates/rl-buffer",
+    "crates/rl-nets",
+    "crates/rl-algos",
+    "crates/rl-weights",
+    "crates/rl-policy",
+    "crates/rl-telemetry",
+    "crates/rl-trainer",
+    "crates/rl-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license-file = "LICENSE"
+publish = false
+repository = "https://github.com/isgo-golgo13/agentius-dnn-rl-rs"
+
+[workspace.dependencies]
+# --- workspace crates -------------------------------------------------------
+rl-core = { path = "crates/rl-core" }
+rl-spec = { path = "crates/rl-spec" }
+rl-envs = { path = "crates/rl-envs" }
+rl-buffer = { path = "crates/rl-buffer" }
+rl-nets = { path = "crates/rl-nets" }
+rl-algos = { path = "crates/rl-algos" }
+rl-weights = { path = "crates/rl-weights" }
+rl-policy = { path = "crates/rl-policy" }
+rl-telemetry = { path = "crates/rl-telemetry" }
+
+# --- deep learning ----------------------------------------------------------
+# CPU (`flex`) by default. The `gpu` feature of rl-nets adds wgpu, which is
+# Metal on macOS and Vulkan on Linux.
+burn = { version = "0.22.1", default-features = false, features = [
+    "std",
+    "optim",
+    "flex",
+    "store",
+    "safetensors",
+] }
+
+# --- async / web ------------------------------------------------------------
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "net"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["fs", "trace"] }
+leptos = { version = "0.8", features = ["csr"] }
+leptos_router = "0.8"
+gloo-net = { version = "0.6", default-features = false, features = ["http", "json"] }
+
+# --- foundations ------------------------------------------------------------
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

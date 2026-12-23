@@ -1,0 +1,31 @@
+# Build context is the repository root:
+#   podman build -f containers/Containerfile -t agentius-rl .
+#
+# The image carries the policy server and whatever is under weights/ at
+# build time. It does not carry the trainer: a deployed policy only infers.
+
+FROM docker.io/library/rust:1-bookworm AS build
+RUN rustup target add wasm32-unknown-unknown \
+    && cargo install trunk --locked
+WORKDIR /src
+COPY . .
+RUN cargo build --release -p rl-server \
+    && cd crates/rl-frontend \
+    && trunk build --release
+
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --no-create-home agentius
+WORKDIR /app
+COPY --from=build /src/target/release/agentius-rl-server /app/agentius-rl-server
+COPY --from=build /src/crates/rl-frontend/dist /app/dist
+COPY weights /app/weights
+ENV BIND=0.0.0.0:8080 \
+    FRONTEND_DIST=/app/dist \
+    WEIGHTS_DIR=/app/weights \
+    RUNS_DIR=/app/runs
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["/app/agentius-rl-server"]

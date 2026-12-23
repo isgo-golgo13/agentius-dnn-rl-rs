@@ -1,0 +1,29 @@
+# A policy is typed TOML. It is parsed with unknown keys rejected, then
+# validated into a TrainPlan; a bad value stops the run before it starts.
+
+id = "corridor-dqn"
+environment = "corridor"
+algorithm = "dqn"
+seed = 7
+
+[network]
+hidden = [32, 32]
+
+[training]
+episodes = 300
+gamma = 0.99
+learning_rate = 0.001
+batch_size = 32
+buffer_capacity = 5000
+warmup_steps = 200
+train_every = 1
+target_sync_steps = 100
+
+[exploration]
+start = 1.0
+end = 0.05
+decay_steps = 1500
+
+[promotion]
+eval_episodes = 20
+min_mean_return = 0.9

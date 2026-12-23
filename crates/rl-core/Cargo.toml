@@ -1,0 +1,18 @@
+[package]
+name = "rl-core"
+description = "Environment, Policy and Learner traits, the training plan, errors. No I/O, no tensors; builds for wasm."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

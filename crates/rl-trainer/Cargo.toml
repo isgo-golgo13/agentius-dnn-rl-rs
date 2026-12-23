@@ -1,0 +1,29 @@
+[package]
+name = "rl-trainer"
+description = "Command line: train, evaluate and promote a policy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "agentius-rl"
+path = "src/main.rs"
+
+[dependencies]
+rl-core = { workspace = true }
+rl-spec = { workspace = true }
+rl-envs = { workspace = true }
+rl-nets = { workspace = true }
+rl-algos = { workspace = true }
+rl-weights = { workspace = true }
+rl-policy = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+
+[features]
+gpu = ["rl-nets/gpu"]
+
+[lints]
+workspace = true

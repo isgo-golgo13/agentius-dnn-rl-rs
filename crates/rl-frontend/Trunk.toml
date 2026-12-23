@@ -1,0 +1,15 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+[serve]
+address = "127.0.0.1"
+port = 8081
+
+# The deck talks to the server through these paths; trunk forwards them so
+# `make ui` and `make dev` work against a server on :8080.
+[[proxy]]
+backend = "http://127.0.0.1:8080/api"
+
+[[proxy]]
+backend = "http://127.0.0.1:8080/healthz"

@@ -1,0 +1,19 @@
+[package]
+name = "rl-nets"
+description = "Burn modules for policies and device selection."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+rl-core = { workspace = true }
+burn = { workspace = true }
+
+[lints]
+workspace = true
+
+[features]
+# GPU through wgpu: Metal on macOS, Vulkan on Linux, DirectX on Windows.
+gpu = ["burn/wgpu"]
